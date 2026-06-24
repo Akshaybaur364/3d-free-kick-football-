@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="robots" content="index,follow">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,width=device-width,minimal-ui">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="HandheldFriendly" content="true">
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+        <title>3D Free Kick</title>
+        <style>
+            /* reset & base */
+            * {
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+            html, body {
+                background: #000;
+                color: #ff7;
+                font: 14px/1.2 Arial, "Helvetica Neue", sans-serif;
+                height: 100%;
+                width: 100%;
+                overflow: hidden;
+            }
+
+            body {
+                position: absolute;
+                top: 0;
+                left: 0;
+                background-color: #333333;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* game container: fullscreen, no ads */
+            #gameContainer {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                width: 100%;
+                background: #333;
+            }
+
+            .row {
+                flex: 1;
+                display: flex;
+                width: 100%;
+                background: #333;
+            }
+
+            #game-iframe {
+                flex: 1;
+                background-color: #333333;
+                border: none;
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+
+            /* all ad containers hidden / removed */
+            .horizontalAd,
+            .verticalAd,
+            #div-gpt-ad-banner-top,
+            #div-gpt-ad-banner-left,
+            #div-gpt-ad-banner-right,
+            #div-gpt-ad-banner-bottom {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+                max-height: 0 !important;
+                max-width: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: hidden !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+                position: absolute !important;
+                opacity: 0 !important;
+            }
+
+            /* ensure iframe takes full space without ad gaps */
+            .row {
+                flex: 1 1 100%;
+                min-height: 0;
+            }
+
+            #gameContainer {
+                flex: 1 1 100%;
+                min-height: 0;
+            }
+
+            /* optional: remove any leftover spacing */
+            .fg-preroll-trigger {
+                cursor: default;
+            }
+
+            /* hide any possible ad containers from other scripts */
+            [class*="ad"], [id*="ad"] {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+            }
+        </style>
+        <!-- remove ad-related CSS and JS, keep only essential -->
+        <link rel="stylesheet" type="text/css" href="/assets/0.2-28cf9f47/css/play.css">
+    </head>
+    <body>
+        <div id="gameContainer">
+            <!-- all ad divs removed: only iframe remains -->
+            <div class="row">
+                <iframe id="game-iframe" src="" webkit-playsinline="true" scrolling="no" frameborder="0" allow="autoplay"></iframe>
+            </div>
+        </div>
+
+        <script>
+            (function(){
+                const packageId = "3d-free-kick";
+                let affiliateId = "A1000-10";
+                const iframe = document.querySelector("#game-iframe");
+
+                if (affiliateId == "A1000-10") {
+                    affiliateId += (Math.random() >= 0.5) ? "A" : "B";
+                }
+                if(iframe) {
+                    iframe.setAttribute("src", 'https://play.famobi.com/' + packageId + "/" + affiliateId);
+                }
+            })();
+        </script>
+
+        <!-- bannerads.js completely removed – no ad scripts -->
+        <!-- all ad containers and banners are eliminated -->
+    </body>
+</html>
